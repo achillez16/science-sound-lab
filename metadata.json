@@ -1,0 +1,6 @@
+{
+  "name": "Join the Band! — TK Sound Science Lab",
+  "description": "Interactive Transitional Kindergarten sound science lab for exploring materials, pitch, DIY instruments, and 4-beat rhythm patterns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

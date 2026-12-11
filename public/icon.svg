@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="drumBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="drumTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Sound waves behind drum -->
+  <path d="M92 178 Q138 118 194 148" fill="none" stroke="#4338CA" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+  <path d="M420 178 Q374 118 318 148" fill="none" stroke="#0D9488" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+  <path d="M138 110 Q256 58 374 110" fill="none" stroke="#D97706" stroke-width="16" stroke-linecap="round" opacity="0.75"/>
+  <!-- Drum body -->
+  <path d="M126 244 L148 378 C154 412 204 432 256 432 C308 432 358 412 364 378 L386 244 Z" fill="url(#drumBody)"/>
+  <!-- Drum zigzag strap -->
+  <path d="M142 282 L182 372 L222 292 L256 382 L290 292 L330 372 L370 282" fill="none" stroke="#FEF08A" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Drum head -->
+  <ellipse cx="256" cy="244" rx="132" ry="44" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="10"/>
+  <ellipse cx="256" cy="244" rx="110" ry="32" fill="url(#drumTop)"/>
+  <!-- Drumsticks / Spoons -->
+  <g stroke="#1E1B4B" stroke-width="10" stroke-linecap="round">
+    <line x1="116" y1="154" x2="218" y2="236" stroke="#B45309" stroke-width="16"/>
+    <circle cx="222" cy="239" r="15" fill="#F59E0B" stroke="#1E1B4B" stroke-width="8"/>
+    <line x1="396" y1="154" x2="294" y2="236" stroke="#B45309" stroke-width="16"/>
+    <circle cx="290" cy="239" r="15" fill="#F59E0B" stroke="#1E1B4B" stroke-width="8"/>
+  </g>
+  <!-- Musical note accent -->
+  <g transform="translate(236, 98)">
+    <ellipse cx="14" cy="54" rx="18" ry="13" transform="rotate(-18 14 54)" fill="#4338CA"/>
+    <path d="M29 50 L29 6 L66 16 L66 32 L39 25 L39 50" fill="#4338CA"/>
+  </g>
+</svg>
