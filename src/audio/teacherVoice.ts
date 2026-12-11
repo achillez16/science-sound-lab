@@ -4,6 +4,7 @@ const ttsBufferCache = new Map<string, AudioBuffer>();
 const inflightRequests = new Map<string, Promise<AudioBuffer | null>>();
 let activeVoiceSource: AudioBufferSourceNode | null = null;
 let latestRequestId = 0;
+let serverTtsUnavailable = false;
 
 // Novelty/robotic voices to avoid in Web Speech offline fallback
 const NOVELTY_VOICE_RE =
@@ -79,6 +80,7 @@ async function fetchAndDecodeTts(
   text: string,
   ctx: AudioContext
 ): Promise<AudioBuffer | null> {
+  if (serverTtsUnavailable) return null;
   if (ttsBufferCache.has(text)) {
     return ttsBufferCache.get(text) ?? null;
   }
@@ -95,6 +97,10 @@ async function fetchAndDecodeTts(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text }),
       });
+      if (res.status === 404 || res.status === 405) {
+        serverTtsUnavailable = true;
+        return null;
+      }
       if (!res.ok) return null;
       const data = (await res.json()) as { audioBase64?: string };
       if (!data.audioBase64) return null;
